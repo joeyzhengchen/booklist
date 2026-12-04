@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>人文社科新书速递 · 2026-12-04</title>
+<style>
+  :root {
+    --bg: #f8f5f0;
+    --card: #ffffff;
+    --text: #2c2416;
+    --text2: #6b5e4e;
+    --text3: #9b8c7a;
+    --accent: #c9a96e;
+    --accent2: #8b6914;
+    --new: #d44;
+    --border: #e8e0d2;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04);
+    --radius: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 0;
+  }
+  .page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  /* --- 头部 --- */
+  .hero {
+    background: linear-gradient(160deg, #2c3e50 0%, #3d5366 50%, #4a6a7a 100%);
+    color: #fff;
+    padding: 44px 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero .back-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    text-decoration: none;
+    line-height: 1;
+    z-index: 2;
+    transition: color 0.2s;
+  }
+  .hero .back-btn:hover { color: #fff; }
+  .hero .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .hero .badge {
+    display: inline-block;
+    font-size: 11px;
+    background: rgba(255,255,255,0.15);
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+  }
+  .hero .date {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+  .hero h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .hero .stats-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .hero .stat {
+    font-size: 12px;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hero .stat em {
+    font-style: normal;
+    font-weight: 600;
+    color: #f0d78c;
+  }
+
+  /* --- 分区 --- */
+  .section {
+    padding: 20px 16px 0;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .section-head h3 {
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-head .count {
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 400;
+  }
+
+  /* --- 书籍卡片 --- */
+  .book-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    position: relative;
+    transition: transform 0.15s ease;
+  }
+  .book-card:active { transform: scale(0.985); }
+  .book-card .new-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 10px;
+    background: var(--new);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 8px;
+  }
+  .book-card .cover-wrap {
+    flex-shrink: 0;
+    width: 76px; height: 106px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f0ece6;
+  }
+  .book-card .cover-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .book-card .no-cover {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: #ccc; font-size: 10px;
+  }
+  .book-card .info { flex: 1; min-width: 0; }
+  .book-card .info .title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 3px;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-right: 70px; /* 避让 "本日新" 徽章 */
+  }
+  .book-card .info .author {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .book-card .info .meta {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+  .book-card .info .meta .sep { color: #d5cec4; }
+  .book-card .info .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #d4a017;
+    font-weight: 500;
+  }
+  .book-card .info .desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    margin-top: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .book-card .info .link-row {
+    margin-top: 6px;
+  }
+  .book-card .info .link-row a {
+    font-size: 11px;
+    color: var(--accent2);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* --- 推荐卡片 --- */
+  .rec-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    border-left: 3px solid var(--accent);
+  }
+  .rec-card .rec-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .rec-card .rec-title {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .rec-card .rec-tag {
+    font-size: 10px;
+    background: #f0e6d2;
+    color: var(--accent2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+  .rec-card .rec-author {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 2px;
+  }
+  .rec-card .rec-meta {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+  .rec-card .rec-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rec-card .rec-reason {
+    font-size: 12px;
+    color: var(--accent2);
+    background: #fef9e7;
+    padding: 8px 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .rec-card .rec-reason span.label {
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  /* --- 爱心按钮 --- */
+  .heart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border: 1px solid #e0d0d0;
+    border-radius: 18px;
+    font-size: 13px;
+    color: #999;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .heart-btn:active {
+    border-color: #d44;
+    color: #d44;
+    background: #fef5f5;
+  }
+  .detail-link {
+    display: inline-block;
+    font-size: 13px;
+    color: #6b5e4e;
+    text-decoration: none;
+    padding: 4px 0;
+    margin-right: 10px;
+    transition: color 0.2s;
+  }
+  .detail-link:hover { color: #2c3e50; text-decoration: underline; }
+  .heart-btn .heart { font-size: 16px; }
+
+  /* --- 页脚 --- */
+  .footer {
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+    padding: 24px 16px 8px;
+    line-height: 1.6;
+  }
+
+  /* --- 分隔线 --- */
+  .divider {
+    margin: 8px 16px;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SX9PKL424Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SX9PKL424Z');
+</script>
+
+<div class="page">
+
+<!-- 头部 -->
+<div class="hero">
+  <a class="back-btn" href="https://joeyzhengchen.github.io/booklist/" title="返回书单首页">←</a>
+  <div class="badge-row">
+    <span class="badge">DAILY BOOKS</span>
+    <span class="date">2026-12-04</span>
+  </div>
+  <h1>人文社科新书速递</h1>
+  <div class="stats-row">
+    <div class="stat">📚 本月 <em>8</em> 本</div>
+    <div class="stat">🆕 新增 <em>4</em> 本</div>
+    <div class="stat">🌟 推荐 <em>5</em> 本</div>
+  </div>
+</div>
+
+<!-- 本月新书 -->
+<div class="section">
+  <div class="section-head">
+    <h3>📚 本月新书</h3>
+    <span class="count">8 本 · 12月出版</span>
+  </div>
+
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/38913518.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">1. 失败：如何踉跄前行</div>
+    <div class="author">✍ [法] 克拉罗</div>
+    <div class="meta">🏠 中信出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 42.80元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>1988年，一位法国译者接下人生中第一份图书翻译合同。小说的开篇不过四个英文单词：It is about water（它与水有关）。他与这四个词缠斗了整个夏天，最终承认译不出来。毕竟，越简单的东西，往往越复杂。 然而，那次失败没有阻止他继续翻译和创作。多年后，他把那段经历写进这本书。书中所记的，还有“失败”所呈现的三张面孔：卡夫卡宁可让作品永无终章，也不肯草率作结；佩索阿借六十多个异名把自己拆散，宁愿变形，也不愿归一；艺术界的“多面怪才”科克托即便在哪个领域都未得到真正的认可，也情愿在桂冠与荆棘之间选择后者。贝克特的一句名言，说的正是三人在失败中的取舍：“再试。再败。更好地失败。” 失败并非终点，亦非成功的阶石。它是让火不致熄灭的余烬。失败从不专属于文艺创作；爱情、志业、日复一日的劳作，处处是它的场所。要紧的不是如何避免失败，而是失败之后不虚饰、不自...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38913518/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  <div class="new-badge">本日新</div>
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/37348589.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">2. 神之山岭</div>
+    <div class="author">✍ [日] 梦枕貘 著 / [日] 谷口治郎 绘</div>
+    <div class="meta">🏠 湖南美术出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 270.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>奇幻大师梦枕貘☓漫画巨匠谷口治郎梦幻联动 打造登山漫画的压卷之作 一场关于珠峰首登谜局的追逐 描绘登山者复杂而永恒的生命诗篇与精神图景 具象天才的执念、伦理的绝境、宿敌的相惜、凡人的登顶 附赠复刻签名原画色纸与登山纪念卡 让登顶的荣光在指尖真实触达 献给纯粹理想主义者的反英雄史诗 掌中的微缩山岳，可翻阅的攀登远征 🖊编辑推荐 ◎地位——登山漫画的标杆，大师梦幻联动之作，依托真实的攀登经历，反复打磨，收获从专业奖项到读者口碑的广泛肯定。 本作由日本奇幻文学巨擘梦枕貘与漫画巨匠谷口治郎联袂打造。梦枕貘以家喻户晓的《阴阳师》系列开创了日式怪谈与风雅美学的新境界，而谷口治郎创作的《孤独的美食家》《散步去》等作品则展现了其洞察人性、刻画日常诗意的非凡功力。当《阴阳师》的瑰丽想象与《孤独的美食家》的治愈纪实相遇，交会于喜马拉雅的凛冽与壮美，便诞生了这部不朽的登山...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37348589/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  <div class="new-badge">本日新</div>
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/39001961.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">3. 显戮与隐诛：汉代死刑制度研究</div>
+    <div class="author">✍ 宋杰</div>
+    <div class="meta">🏠 北京科学技术出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 108.00<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>著名秦汉史学者宋杰经典之作 显戮慑众，隐诛藏权 你即将面对的，不只枭首与腰斩，更有缢颈与鸩酒 以《史记》《汉书》为经，以简牍为纬 独创显戮、隐诛二元体系，重构汉代死刑制度 -------------------------------------- 刘长绝食、荀彧忧死，背后有何隐情？ ——深挖各类权谋暗流，解析史书春秋笔法 尚书郎张俊行将就戮，却又如何被“刀下留人”？ ——完整还原死囚监禁、押解、数罪、行刑全流程 马谡失街亭，犯了哪些必死之罪？ ——多重史料互证，探究周秦汉魏军法 汉代频繁大赦，标榜仁政教化，但死刑罪名多达上千条？ ——透过刑制变迁，揭示汉代“外儒内法”的治国内核 -------------------------------------- • 汉代专门史深耕之作，司法细分领域的重大突破 • 正史+简牍+画像砖，综合各类史料，考据扎实...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39001961/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  <div class="new-badge">本日新</div>
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/38560468.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">4. 不适之地</div>
+    <div class="author">✍ [美] 裘帕·拉希莉</div>
+    <div class="meta">🏠 浙江文艺出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>内容简介】 他终于到了那种岁数，女儿不再是他的责任，另一个家中的混乱、争吵和索求已与他无关； 普叔叔是妈妈生命中完全意想不到的喜悦，妈妈胡乱积累着虚妄的希望，以度过他离开后的死寂； 卡西克闯入海玛的童年、家庭和将至的婚姻，爱意稍稍越界，又体面地全身而退。 加尔各答、布鲁克林、西雅图、罗马—— 我们飘游四处，却始终走在彼此生活的边缘，小心翼翼。 最终，我将重回我的生活，那种我放弃了你而选择的生活。 生长，绽放，萎落…… ————————</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38560468/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  <div class="new-badge">本日新</div>
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/38374438.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">5. 兔子如履薄冰</div>
+    <div class="author">✍ [日] 贵志祐介</div>
+    <div class="meta">🏠 新星出版社<span class="sep"> · </span>📅 2026-12</div>
+    
+    <div class="link-row"><a href="https://book.douban.com/subject/38374438/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/38910309.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">6. 风景与风景</div>
+    <div class="author">✍ [澳]杰拉尔德·穆南</div>
+    <div class="meta">🏠 中国工人出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>*记忆即是风景，梦境亦是故土 *被世界文学界持续关注的澳大利亚隐士作家· *在内心地貌之中，书写一代人的幻想与失落 《风景与风景》是澳大利亚作家杰拉尔德・穆南极具代表性的中篇小说集。 故事大多扎根墨尔本的城郊地带：《风景与雀斑女人》中一名作家置身全是女性的地方委员会，凝视女人皮肤上的雀斑，回望自己年轻时代对 “私人风景” 的执念 —— 他曾笃信，作家不必望向现实人世，只需要描摹内心独有的景色；《啜饮精华》回溯一段青春往事，少年在酒液与幻梦之间，周旋于友谊、情爱与落空的憧憬，昆士兰既是地理远方，更是内心一处永远抵达不了的诗意乌托邦；《阿科斯塔・努战役》以虚构的巴拉圭澳大利亚移民后裔视角，缠绕着故土幻想、身份困境、生离死别，在历史幻影之中叩问何为归属；《比克兰镇更宁静之地》，借一名年轻人的精神求索，回望豪斯曼、哈代等文学先辈，探讨文学如何成为人内心的庇护...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38910309/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/37308184.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">7. 楚弓计划</div>
+    <div class="author">✍ 马伯庸</div>
+    <div class="meta">🏠 上海文艺出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>1941年底，太平洋战争爆发，上海孤岛不复存在。日本的&quot;古籍猎人&quot;马场琢磨来到上海，试图掠夺著名藏书楼三省楼的珍贵古籍。收藏家顾道周毅然自焚殉书，俱化飞灰。但随后马场琢磨调查发现，在顾道周自焚前夜，有六人携带六个书箱离开三省楼，其中一箱里藏着三省楼至宝——宋版书《相台岳氏五经》。马场琢磨胁迫顾道周的儿子顾正镌一起，在上海搜寻这六个书箱。顾正镌本是纨绔，与父亲断绝关系，为马场效力只为还赌债。他在跟随马场调查过程中，发现这一切都是来自西谛先生（郑振铎）策划的计划，名曰&quot;楚弓&quot;，为的是转移沪上藏书，避免被日本人文化掠夺。他看到一位位仁人志士为保护中华文脉前赴后继，思想渐被触动。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37308184/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-04/38521453.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">8. 清史</div>
+    <div class="author">✍ 阎崇年</div>
+    <div class="meta">🏠 生活·读书·新知三联书店<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 128.00元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>我国自一九四九年以来，出版了多部清史著作，或体量过于庞大，或文字甚为简略，或著于多人之手，或出于仓促之作，读者缺少一部个人撰写、贯穿全清一代、兼具学术性与可读性、字数适当的《清史》。阎崇年先生撰著《清史》的起意是在二○○四年，中经二十年的思考与准备，著者在《阎崇年文集》（二十六卷）出版后，才动笔始撰《清史》。阎先生以九旬高龄，夜以继日，寒暑无间，历时三载，完成书稿，交由我店出版。 本书是阎崇年先生从事清史研究六十多年，融合文献积累、档案索求、实地踏查、考辨思悟于一体，而结出的一枚文化与学术之成果。全书四十二万余字，分作绪论、前奏、兴起、盛大、衰落、覆亡和跋语七章。既肯定历史的经验、借鉴历史的教训，又钩沉史实真相、阐发史学义理。 本书不仅酌取传统史书体例之优长，而且跳出传统叙事窠臼，以二百九十六年后金—清朝历史为叙事主线，创以“融合体”——融纪事、纪传...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38521453/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+</div>
+<div class="divider"></div>
+<div class="section">
+  <div class="section-head">
+    <h3>🌟 当日推荐</h3>
+    <span class="count">5 本精选</span>
+  </div>
+
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">1. 纳尔齐斯与歌尔德蒙</div>
+    <div class="rec-tag">偏好推荐</div>
+  </div>
+  <div class="rec-author">✍ 赫尔曼·黑塞</div>
+  <div class="rec-meta">📅 2018-03 · 🏠 上海译文出版社</div>
+  <div class='rec-desc'>理性的纳尔齐斯和感性的歌尔德蒙选择截然不同的人生，代表了人生两种极致。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>黑塞用两个少年的友谊探讨了人生最根本的命题：理性与感性的撕扯。歌尔德蒙的流浪是对美和生命力的礼赞——也许每个人内心都有这两个灵魂在对话。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E7%BA%B3%E5%B0%94%E9%BD%90%E6%96%AF%E4%B8%8E%E6%AD%8C%E5%B0%94%E5%BE%B7%E8%92%99%20%E8%B5%AB%E5%B0%94%E6%9B%BC%C2%B7%E9%BB%91%E5%A1%9E" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-034">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">2. 战争与和平</div>
+    <div class="rec-tag">偏好推荐</div>
+  </div>
+  <div class="rec-author">✍ 列夫·托尔斯泰</div>
+  <div class="rec-meta">📅 2010-01 · 🏠 人民文学出版社</div>
+  <div class='rec-desc'>以1812年拿破仑入侵俄国为背景，展现俄罗斯上流社会多个家族的命运起伏。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>文学史上规模最宏大的小说。托尔斯泰不仅写战争，更写出了战争背景下每一个普通人的喜怒哀乐——历史是由无数个体命运织成的。读完，你会对&quot;宏大叙事&quot;有全新的理解。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E6%88%98%E4%BA%89%E4%B8%8E%E5%92%8C%E5%B9%B3%20%E5%88%97%E5%A4%AB%C2%B7%E6%89%98%E5%B0%94%E6%96%AF%E6%B3%B0" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-054">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">3. 使女的故事</div>
+    <div class="rec-tag">随机发现</div>
+  </div>
+  <div class="rec-author">✍ 玛格丽特·阿特伍德</div>
+  <div class="rec-meta">📅 2017-08 · 🏠 上海译文出版社</div>
+  <div class='rec-desc'>宗教极权国家里，使女沦为生育工具，奥芙弗雷德在监控中维系希望。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>一部关于女性权利的尖锐寓言。在基列国，你看到了权力如何通过对身体的控制来驯服灵魂。每个关注自由和权利的人都该读这本书——它不仅是小说，更是一面镜子。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E4%BD%BF%E5%A5%B3%E7%9A%84%E6%95%85%E4%BA%8B%20%E7%8E%9B%E6%A0%BC%E4%B8%BD%E7%89%B9%C2%B7%E9%98%BF%E7%89%B9%E4%BC%8D%E5%BE%B7" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-028">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">4. 麦田里的守望者</div>
+    <div class="rec-tag">随机发现</div>
+  </div>
+  <div class="rec-author">✍ J.D.塞林格</div>
+  <div class="rec-meta">📅 2007-01 · 🏠 译林出版社</div>
+  <div class='rec-desc'>被学校开除的十六岁男孩霍尔顿在纽约游荡的两天，道尽青春期的迷茫与反叛。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>每个人的青春期都有一个霍尔顿住在心里——愤世嫉俗、渴望纯真、不愿向伪善妥协。当你第一次读，你会觉得他在说你自己；多年后重读，你会理解他更多。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E9%BA%A6%E7%94%B0%E9%87%8C%E7%9A%84%E5%AE%88%E6%9C%9B%E8%80%85%20J.D.%E5%A1%9E%E6%9E%97%E6%A0%BC" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-055">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">5. 鲁拜集</div>
+    <div class="rec-tag">随机发现</div>
+  </div>
+  <div class="rec-author">✍ 奥马尔·海亚姆</div>
+  <div class="rec-meta">📅 2012-01 · 🏠 人民文学出版社</div>
+  <div class='rec-desc'>11世纪波斯数学家、诗人海亚姆的四行诗集，以对生命、酒和死亡的沉思著称。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>&quot;花开有时，人去无期。及时行乐，莫等明朝。&quot;一千年前的波斯诗人对生死的通透理解，到今天读来依然震撼。《鲁拜集》是东方智慧的结晶，用最短的诗句说出了人生最难言的真相。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E9%B2%81%E6%8B%9C%E9%9B%86%20%E5%A5%A5%E9%A9%AC%E5%B0%94%C2%B7%E6%B5%B7%E4%BA%9A%E5%A7%86" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-103">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+</div>
+
+<div class="footer">
+  <p>本报告由每日人文社科新书采集器自动生成</p>
+  <p>数据来源：豆瓣网 · 文学、历史、哲学、社科、文化、艺术、传记</p>
+  <p style="margin-top:4px;color:#bbb">📱 公网版：<a href="https://joeyzhengchen.github.io/booklist/" style="color:var(--accent2)">joeyzhengchen.github.io/booklist</a></p>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.heart-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.classList.toggle('liked');
+    const heart = this.querySelector('.heart');
+    if (this.classList.contains('liked')) {
+      heart.textContent = '♥';
+      this.style.borderColor = '#d44';
+      this.style.color = '#d44';
+      this.style.background = '#fef5f5';
+    } else {
+      heart.textContent = '♡';
+      this.style.borderColor = '#e0d0d0';
+      this.style.color = '#999';
+      this.style.background = '#fff';
+    }
+  });
+});
+</script>
+</body>
+</html>
