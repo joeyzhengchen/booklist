@@ -1,26 +1,6 @@
 {
   "recommended": [
     {
-      "bookId": "pool-034",
-      "date": "2026-12-04"
-    },
-    {
-      "bookId": "pool-054",
-      "date": "2026-12-04"
-    },
-    {
-      "bookId": "pool-028",
-      "date": "2026-12-04"
-    },
-    {
-      "bookId": "pool-055",
-      "date": "2026-12-04"
-    },
-    {
-      "bookId": "pool-103",
-      "date": "2026-12-04"
-    },
-    {
       "bookId": "pool-046",
       "date": "2026-12-05"
     },
@@ -299,6 +279,26 @@
     {
       "bookId": "pool-068",
       "date": "2026-12-18"
+    },
+    {
+      "bookId": "pool-034",
+      "date": "2026-12-19"
+    },
+    {
+      "bookId": "pool-054",
+      "date": "2026-12-19"
+    },
+    {
+      "bookId": "pool-057",
+      "date": "2026-12-19"
+    },
+    {
+      "bookId": "pool-186",
+      "date": "2026-12-19"
+    },
+    {
+      "bookId": "pool-044",
+      "date": "2026-12-19"
     }
   ]
 }
