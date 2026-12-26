@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>人文社科新书速递 · 2026-12-26</title>
+<style>
+  :root {
+    --bg: #f8f5f0;
+    --card: #ffffff;
+    --text: #2c2416;
+    --text2: #6b5e4e;
+    --text3: #9b8c7a;
+    --accent: #c9a96e;
+    --accent2: #8b6914;
+    --new: #d44;
+    --border: #e8e0d2;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04);
+    --radius: 10px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 0;
+  }
+  .page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+  }
+
+  /* --- 头部 --- */
+  .hero {
+    background: linear-gradient(160deg, #2c3e50 0%, #3d5366 50%, #4a6a7a 100%);
+    color: #fff;
+    padding: 44px 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero .back-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    text-decoration: none;
+    line-height: 1;
+    z-index: 2;
+    transition: color 0.2s;
+  }
+  .hero .back-btn:hover { color: #fff; }
+  .hero .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .hero .badge {
+    display: inline-block;
+    font-size: 11px;
+    background: rgba(255,255,255,0.15);
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+  }
+  .hero .date {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+  .hero h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+  }
+  .hero .stats-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .hero .stat {
+    font-size: 12px;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 10px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hero .stat em {
+    font-style: normal;
+    font-weight: 600;
+    color: #f0d78c;
+  }
+
+  /* --- 分区 --- */
+  .section {
+    padding: 20px 16px 0;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .section-head h3 {
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-head .count {
+    font-size: 12px;
+    color: var(--text3);
+    font-weight: 400;
+  }
+
+  /* --- 书籍卡片 --- */
+  .book-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    position: relative;
+    transition: transform 0.15s ease;
+  }
+  .book-card:active { transform: scale(0.985); }
+  .book-card .new-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 10px;
+    background: var(--new);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 8px;
+  }
+  .book-card .cover-wrap {
+    flex-shrink: 0;
+    width: 76px; height: 106px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f0ece6;
+  }
+  .book-card .cover-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .book-card .no-cover {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: #ccc; font-size: 10px;
+  }
+  .book-card .info { flex: 1; min-width: 0; }
+  .book-card .info .title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin-bottom: 3px;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    padding-right: 70px; /* 避让 "本日新" 徽章 */
+  }
+  .book-card .info .author {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .book-card .info .meta {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+  }
+  .book-card .info .meta .sep { color: #d5cec4; }
+  .book-card .info .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #d4a017;
+    font-weight: 500;
+  }
+  .book-card .info .desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    margin-top: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .book-card .info .link-row {
+    margin-top: 6px;
+  }
+  .book-card .info .link-row a {
+    font-size: 11px;
+    color: var(--accent2);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* --- 推荐卡片 --- */
+  .rec-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    border-left: 3px solid var(--accent);
+  }
+  .rec-card .rec-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .rec-card .rec-title {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .rec-card .rec-tag {
+    font-size: 10px;
+    background: #f0e6d2;
+    color: var(--accent2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+  .rec-card .rec-author {
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 2px;
+  }
+  .rec-card .rec-meta {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+  }
+  .rec-card .rec-desc {
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.55;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rec-card .rec-reason {
+    font-size: 12px;
+    color: var(--accent2);
+    background: #fef9e7;
+    padding: 8px 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .rec-card .rec-reason span.label {
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  /* --- 爱心按钮 --- */
+  .heart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border: 1px solid #e0d0d0;
+    border-radius: 18px;
+    font-size: 13px;
+    color: #999;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .heart-btn:active {
+    border-color: #d44;
+    color: #d44;
+    background: #fef5f5;
+  }
+  .detail-link {
+    display: inline-block;
+    font-size: 13px;
+    color: #6b5e4e;
+    text-decoration: none;
+    padding: 4px 0;
+    margin-right: 10px;
+    transition: color 0.2s;
+  }
+  .detail-link:hover { color: #2c3e50; text-decoration: underline; }
+  .heart-btn .heart { font-size: 16px; }
+
+  /* --- 页脚 --- */
+  .footer {
+    text-align: center;
+    color: var(--text3);
+    font-size: 11px;
+    padding: 24px 16px 8px;
+    line-height: 1.6;
+  }
+
+  /* --- 分隔线 --- */
+  .divider {
+    margin: 8px 16px;
+    height: 1px;
+    background: var(--border);
+  }
+</style>
+</head>
+<body>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SX9PKL424Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SX9PKL424Z');
+</script>
+
+<div class="page">
+
+<!-- 头部 -->
+<div class="hero">
+  <a class="back-btn" href="https://joeyzhengchen.github.io/booklist/" title="返回书单首页">←</a>
+  <div class="badge-row">
+    <span class="badge">DAILY BOOKS</span>
+    <span class="date">2026-12-26</span>
+  </div>
+  <h1>人文社科新书速递</h1>
+  <div class="stats-row">
+    <div class="stat">📚 本月 <em>49</em> 本</div>
+    <div class="stat">🆕 新增 <em>0</em> 本</div>
+    <div class="stat">🌟 推荐 <em>5</em> 本</div>
+  </div>
+</div>
+
+<!-- 本月新书 -->
+<div class="section">
+  <div class="section-head">
+    <h3>📚 本月新书</h3>
+    <span class="count">49 本 · 12月出版</span>
+  </div>
+
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39088330.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">1. 明河与暗流：中国现代著名作家的藏书与文学世界</div>
+    <div class="author">✍ 张鸿声</div>
+    <div class="meta">🏠 生活·读书·新知三联书店<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 平装</div>
+    <div class='desc'>本书系《问道:中国现代学者藏书与治学》的姊妹篇。全书以“藏书”为切入点，系统梳理鲁迅、周作人、朱自清、巴金、郁达夫、冰心、施蛰存等20位现代著名作家的藏书、阅读与文学创作活动，将现代作家藏书作为一种文化现象和知识生产机制进行整体考察，尤其强调“藏书一阅读一思想一创作”这一内在逻辑链条。 本书兼具文学史、阅读史、出版史和文化史视角，是一部研究中国现代作家藏书与创作活动的轻学术作品。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39088330/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39019703.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">2. 亲爱的朋友，亲爱的园丁：生活与园艺通信集</div>
+    <div class="author">✍ [英]克里斯托弗·劳埃德 / [英]贝丝·查托</div>
+    <div class="meta">🏠 上海文艺出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 78.00<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>❀本书适合所有想在快节奏里喘口气的人——毕竟，连番红花都能顶着寒风开花，我们又何必急着赶路呢？ ❀花园是创造，是照料，是对植物的理解 ❀两位性格迥异的园艺巨匠，一对心心相印的挚友，分享造园心得与生活情趣的80封书信 ❀ 贝丝和克里斯托留下了诸多回忆，他们影响了全世界的园艺家与景观设计师。贝丝改变了我们看待植物与花园的方式，让我们同大自然相连；克里斯托勇于冒险，代表着自由与创新。两位都永远地改变了园艺学的面貌。……克里斯托和贝丝都是伟大的老师。他们均善于观察，文字水平高超，轻而易举就能找到合适的语言进行描述。他们富有教益的、对话性的通信鲜活地呈现出各自的世界。他们对彼此极为尊重，但不会一味赞同对方的观点，由此产生的讨论总是饶有趣味。——弗格斯·加雷特（大迪克斯特花园园长、英国皇家园艺学会维多利亚荣誉勋章获得者） 克里斯托弗·劳埃德与贝丝·查托是定义20...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39019703/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38926072.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">3. 胡桃木农场笔记</div>
+    <div class="author">✍ [英] 罗杰·迪金</div>
+    <div class="meta">🏠 海峡书局<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 98<span class="sep"> · </span>📖 精装 <span class="rating">★ 9.3</span><span style="color:#9b8c7a;font-size:10px"> (40人评价)</span></div>
+    <div class='desc'>“我渴望成为一株野草，恣意生长，势不可当。” 英国自然文学大师、《野泳去》作者罗杰·迪金逝世二十周年纪念 偏居一隅，人生最后六年的农场笔记 罗伯特·麦克法伦盛赞其为“21世纪的《瓦尔登湖》” 从二十六岁至六十三岁，罗杰·迪金在英国乡间的胡桃木农场住了三十多年。本书是罗杰生命末期的笔记精选。他以潦草却极具个性的笔迹写满了四十五本编号笔记本，记录在农场的日常生活及所见所感。 这些文字既有对自然细致入微的观察，也有对生活与变迁世界的深沉感悟，更多的则是这片土地赋予他的日常思绪与心灵回响。他的文字随性洒脱、真挚而富有诗意，展现了对自然非凡、永不倦怠的好奇心，及随性而至的野蛮生长力。 —— 🍃 罗杰·迪金——英国自然文学大师、罗伯特·麦克法伦挚友与灵感源泉：被麦克法伦视为我们这个时代的梭罗，其作品在自然写作领域影响深远，去世后引发诸多讨论 🍃 人生暮年农场笔记...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38926072/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38591488.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">4. 余下的，便是我的余生</div>
+    <div class="author">✍ [美] 亚历山大·黑蒙</div>
+    <div class="meta">🏠 上海人民出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 69.00元<span class="sep"> · </span>📖 精装 <span class="rating">★ 8.7</span><span style="color:#9b8c7a;font-size:10px"> (35人评价)</span></div>
+    <div class='desc'>•入围英语世界专业文学媒体Literary Hub“这十年来最好的十本文集” •前半生在战火中流散，后半生在异国痛失至爱 •困居客乡的波黑裔天才作家亚历山大·黑蒙，用异乡语言写就，全无保留的锥心之作 这个与故乡天各一方、被命运反复揉搓的人，在满地废墟中，将散落各处的生命碎片，一一拾起、拼合： 祖母的罗宋汤、远离尘嚣与暑热的山间小屋、为避世而读的书籍、充满夏日的声色光影的大卫·鲍伊、挚爱的足球、总也赢不了的国际象棋、忠实的狗儿、深爱的妻女，还有在日复一日的游荡中渐渐熟悉起来的芝加哥，以及再也回不去的昔日的萨拉热窝…… ——————————————————————————————————— 一个人可以拥有多少种人生？当往日的生活分崩离析，曾经构成它的一切，又将以何种方式继续存在？ 亚历山大·黑蒙的生活始于萨拉热窝，一座幸福的小城，在那里，一个小男孩的生活...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38591488/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38913518.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">5. 失败：如何踉跄前行</div>
+    <div class="author">✍ [法] 克拉罗</div>
+    <div class="meta">🏠 中信出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 42.80元<span class="sep"> · </span>📖 平装 <span class="rating">★ 7.6</span><span style="color:#9b8c7a;font-size:10px"> (46人评价)</span></div>
+    <div class='desc'>1988年，一位法国译者接下人生中第一份图书翻译合同。小说的开篇不过四个英文单词：It is about water（它与水有关）。他与这四个词缠斗了整个夏天，最终承认译不出来。毕竟，越简单的东西，往往越复杂。 然而，那次失败没有阻止他继续翻译和创作。多年后，他把那段经历写进这本书。书中所记的，还有“失败”所呈现的三张面孔：卡夫卡宁可让作品永无终章，也不肯草率作结；佩索阿借六十多个异名把自己拆散，宁愿变形，也不愿归一；艺术界的“多面怪才”科克托即便在哪个领域都未得到真正的认可，也情愿在桂冠与荆棘之间选择后者。贝克特的一句名言，说的正是三人在失败中的取舍：“再试。再败。更好地失败。” 失败并非终点，亦非成功的阶石。它是让火不致熄灭的余烬。失败从不专属于文艺创作；爱情、志业、日复一日的劳作，处处是它的场所。要紧的不是如何避免失败，而是失败之后不虚饰、不自...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38913518/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38238934.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">6. 某种物质的爱</div>
+    <div class="author">✍ [韩] 千先兰</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 58<span class="sep"> · </span>📖 平装 <span class="rating">★ 8.0</span><span style="color:#9b8c7a;font-size:10px"> (228人评价)</span></div>
+    <div class='desc'>内容简介】 YES24科幻榜连续霸榜50周，一种接近体温的书写。 我们终其一生，都像彼此的外星人， 在无法互译的世界里，小心交换情感。 “阅读千先兰的小说，就像潜入大海深处。”——金草叶 ———————————————————————————</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38238934/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37869097.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">7. 捍卫历史</div>
+    <div class="author">✍ [英]理查德·J. 埃文斯</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 78.00元<span class="sep"> · </span>📖 平装 <span class="rating">★ 8.9</span><span style="color:#9b8c7a;font-size:10px"> (36人评价)</span></div>
+    <div class='desc'>“第三帝国三部曲”作者理查德·埃文斯传世经典， 历史研究者和爱好者必读的史学入门与理论论战之作。 直面后现代主义狂潮，在“后真相”时代为历史学的技艺、真相与尊严有力辩护。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37869097/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38941278.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">8. 向上的流动：优绩主义的反身叙事与积极社会学的探索</div>
+    <div class="author">✍ 金津</div>
+    <div class="meta">🏠 湖南教育出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 79.00元<span class="sep"> · </span>📖 平装 <span class="rating">★ 7.7</span><span style="color:#9b8c7a;font-size:10px"> (53人评价)</span></div>
+    <div class='desc'>本书基于一项为期三年的生命史研究，研究对象是中国四所高校中的17名低阶层学生——他们出身农村和小县城的普通家庭，凭借优异的学业成绩考入清华、北大、复旦、上海交大。作者追踪他们在教育系统内外经历社会流动的完整轨迹，呈现多尺度、多层级的阶层支配，也记录他们与结构性弱势共处并试图超越的鲜活经验：匮乏感如何让人过早懂事，自卑感如何被误读为“内向”，失能感如何转化为自我归责，对低阶层群体的再认同如何与自我排斥同时发生。这些体验被归纳为“五重感知”，构成一幅阶层身份化的细腻图景。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38941278/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38584791.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">9. 法国人民史：从百年战争至今</div>
+    <div class="author">✍ [法] 热拉尔·努瓦利耶</div>
+    <div class="meta">🏠 浙江人民出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 精装</div>
+    <div class='desc'>人民是历史的创造者，也常常是历史的沉默者。他们劳作、纳税、参军、抗争，却长期被排除在史书记载之外，成为帝王将相功业背后模糊的背景。然而，正是这些沉默者的处境、抗争与相互依存，构成了理解法国历史的关键。从权力关系的视角看，法国人民的历史可以看作是一部关于统治与抵抗、依存与团结的长篇叙事。权力并非只存在于宫廷与议会之中，它渗透于父母与孩子、雇主与工人、国家与公民之间的一切关系里；人民既被这些关系塑造，也在其中不断挣扎、联合与反抗。 中世纪末期王权国家崛起时，“法国人民”还只是通过主权纽带联系起来的臣民。他们服从同一个君主，却分属不同等级、地域与身份，彼此隔阂重重。此后数百年间，在战争、革命、工业化与共和国的反复锻造中，他们逐步成为公民，并不断重新定义自身。 “人民”从来不是一个固定不变的整体，更不等同于“平民阶层”。谁是人民、谁被排除在人民之外，始终是斗...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38584791/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38641040.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">10. 吾友冬日可爱</div>
+    <div class="author">✍ [德] 安娜·海菲施</div>
+    <div class="meta">🏠 江苏凤凰美术出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 62.00元<span class="sep"> · </span>📖 平装 <span class="rating">★ 9.1</span><span style="color:#9b8c7a;font-size:10px"> (67人评价)</span></div>
+    <div class='desc'>一部咀嚼孤独的时代寓言，一部堪称典范的图像小说 在这个孤寒绝境，我们连发疯都无法同步..... 吾友如冬日可爱，也如冬夜泠冽。 但无论如何，我都会想着你。 ❄︎ ˚ 🏠 ❄ 欢迎来到法伦比尔——一个由“漫画界的卡夫卡”安娜·海菲施创造的“安全天堂”。 在这里，“孤独” 可以被售卖，“被看见”却是无价之宝。 两位不得志的艺术家在严冬中来到偏僻的驻地。过分的僻静和与世隔绝，会让人逐渐精神失常……当精心呵护的一隅偏安被一次次忽视和践踏，安全堡垒最终坍塌，失智的行径成了守护友谊的借口。 ☃︎ 𓂃𓈒𓏸 《漫画杂志》《每日镜报》《法国解放报》 gantea、胡晓江、陆冉、我是白、王XX、烟囱 一致推荐 ✦ 安娜·海菲施是独一无二的。我们何其幸运，能有她这样一位表达如此有力而自信、从不甘平庸，也不愿停止自我更新的创作者。我可以一遍又一遍地看她的画、读她的故事，却始...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38641040/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39074772.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">11. 一个“做题家”的出走：融不进的城，回不去的乡</div>
+    <div class="author">✍ 张阳</div>
+    <div class="meta">🏠 湖南教育出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 49.00元<span class="sep"> · </span>📖 软精装 <span class="rating">★ 8.2</span><span style="color:#9b8c7a;font-size:10px"> (56人评价)</span></div>
+    <div class='desc'>为什么我们拼命考出县城，却依然觉得自己像个“局外人”？ 为什么我们享受了教育的红利，又对父母的牺牲充满深深的愧疚？ 为什么我们在“回不去的故乡”与“融不进的城市”之间反复悬浮？ 我们以为考上名校就能跨越城乡的鸿沟，但面对真实的处境，“脱下长衫”并非真正的答案。这不是一个人的无病呻吟，而是一代青年向上跨越时的集体阵痛。 《一个“做题家”的出走》是北大毕业生张阳的一部自我剖白。穿透村小、县中与精英大学，剖析“县中模式”与“优绩主义”下的个体经验，探讨教育的托举与界限，寻找与出身和解的第三条路。 有相似经历的人能照见自己，所有关心教育的人，也能看见一条认真前行的路。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39074772/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38374438.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">12. 兔子如履薄冰</div>
+    <div class="author">✍ [日] 贵志祐介</div>
+    <div class="meta">🏠 新星出版社<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 8</span><span style="color:#9b8c7a;font-size:10px"> ((95人))</span></div>
+    
+    <div class="link-row"><a href="https://book.douban.com/subject/38374438/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38593545.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">13. 带孔F的初恋祭</div>
+    <div class="author">✍ [日] 多和田叶子</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 8.6</span><span style="color:#9b8c7a;font-size:10px"> ((121人))</span></div>
+    <div class='desc'>内容简介： 多和田叶子短篇小说集，中文世界首度出版。 7篇嚼劲十足的故事，7种与世界相恋的方式。 发表一则从未发生过的故事，寄出一些从未写过的信；不可目视的鼻虫在工人熟睡的脸庞上散步，一生不再远走，只回到鼻孔之中；暧昧的基辅旧街上，提灯流向天空，两个并肩走向火光深处的女人，尽情交换她们从彼此的手温中能够交换的一切。 无处安放脑中纷扰的话，就开一个孔洞让意识流出吧！我们的异想应该要有一个最好的住居。 ———————————— 🏮编辑推荐： ☁️☁️☁️文字与想象在她笔下成为节日，多和田宇宙的狂欢炫技之作！ · 从《献...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38593545/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38925872.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">14. 天生胆小鬼</div>
+    <div class="author">✍ [日]金原瞳</div>
+    <div class="meta">🏠 中信出版社<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 8.6</span><span style="color:#9b8c7a;font-size:10px"> ((87人))</span></div>
+    
+    <div class="link-row"><a href="https://book.douban.com/subject/38925872/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39022728.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">15. 长风九万里</div>
+    <div class="author">✍ 王凯</div>
+    <div class="meta">🏠 北京十月文艺出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>⭐献礼中国人民解放军建军100周年 🌙鲁迅文学奖获得者、实力军旅作家王凯倾情力作 ☀从荒远山巅到轰鸣机场，从军区大院到航母舰岛， 一代军人的蜕变成长，新时代人民军队的淬炼成钢 跨越山海，未来比你想象的更加壮阔 本书为著名作家、鲁迅文学奖获得者王凯为献礼中国人民解放军建军 100周年而创作的最新长篇小说，故事以几名军人的工作和生活为主要线索： 段鸿声，“一个资历颇深的空军上校，一个航空兵团的政治委员”，在军旅生涯的迷茫、人到中年的困顿、夫妻分居的离散以及旧日过往的愧疚中，日日苦寻着内心的安定之所；李乐，作训股帮助工作，能力出众，棱角尖锐，处分在身。面对人生价值的搁浅、爱而不得的苦闷，他曾动了复原不干的念头；季如意，当兵两年两个三等功，军队生活却被早早按下了暂停键，为了寻找新的目标与希望，他决定收拾行囊，踏上骑行去往西藏的旅途。可是，无论山河风景多么引人...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39022728/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39107881.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">16. 祈祷落幕时</div>
+    <div class="author">✍ [日] 东野圭吾</div>
+    <div class="meta">🏠 南海出版公司<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 8.6</span><span style="color:#9b8c7a;font-size:10px"> ((31人))</span></div>
+    <div class='desc'>★守望我的成长和成功是你一生全部的意义。我越成功，就越是对你命运的诅咒。 ★ 继《恶意》《新参者》，东野圭吾王牌推理线「加贺恭一郎系列」，主线收官之作！ · 系列销量突破2000万册，单册销量突破90万册！ · 走过《恶意》的罪，与《新参者》的暖，抚慰人心的刑警加贺，终于走向 自己心中埋藏最深的谜！ ★ 悬疑与亲情交织，中国读者票选东野BEST 10高口碑！ · 获吉川英治文学奖；《周刊文春》推理小说榜年度第2名；上市首周即登上纪伊国屋书店畅销榜第1名！ ★ 渴望幸福的祈祷一重又一重，终有落幕之时 · 东亚亲子之间，爱与罪的极致张力：这不是一个“爱能战胜一切”的故事，而是一个关于“爱需要付出怎样的代价”的故事。 · 非典型“恶女”：她为追寻梦想付出了所有，可舞台越大，灯光越亮，她身后的阴影就越危险。 ★随书附赠「透光纪念票根」，隐藏东野圭吾印签：帷幕...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39107881/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38910309.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">17. 风景与风景</div>
+    <div class="author">✍ [澳]杰拉尔德·穆南</div>
+    <div class="meta">🏠 中国工人出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>*记忆即是风景，梦境亦是故土 *被世界文学界持续关注的澳大利亚隐士作家· *在内心地貌之中，书写一代人的幻想与失落 《风景与风景》是澳大利亚作家杰拉尔德・穆南极具代表性的中篇小说集。 故事大多扎根墨尔本的城郊地带：《风景与雀斑女人》中一名作家置身全是女性的地方委员会，凝视女人皮肤上的雀斑，回望自己年轻时代对 “私人风景” 的执念 —— 他曾笃信，作家不必望向现实人世，只需要描摹内心独有的景色；《啜饮精华》回溯一段青春往事，少年在酒液与幻梦之间，周旋于友谊、情爱与落空的憧憬，昆士兰既是地理远方，更是内心一处永远抵达不了的诗意乌托邦；《阿科斯塔・努战役》以虚构的巴拉圭澳大利亚移民后裔视角，缠绕着故土幻想、身份困境、生离死别，在历史幻影之中叩问何为归属；《比克兰镇更宁静之地》，借一名年轻人的精神求索，回望豪斯曼、哈代等文学先辈，探讨文学如何成为人内心的庇护...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38910309/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38994734.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">18. 疯人院纪事</div>
+    <div class="author">✍ [比] 罗杰·范德维尔德</div>
+    <div class="meta">🏠 人民文学出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>◆特立独行的作家 ※比利时文学界传奇作家，作品多创作于精神病院，由妻子偷偷带出。 ※在精神病院中度过了生命的最后几年。 ※葬于比利时安特卫普著名的斯库塞尔霍夫公墓，置身于众多比利时重要的艺术家、音乐家、作家之中。 ◆难得一见的作品 ※书写社会边缘人真实的生命经历！ ※疯狂与清醒之间的界限，往往只是一念之间！ ※一幅精神病监狱中囚犯的悲喜剧肖像！ ****** 罗杰·范德维尔德是比利时文学界一位特立独行的作家。他的人生经历非同寻常，他曾对镇痛药物上瘾，在伪造处方后，屡次被关进监狱和精神病院。 在《疯人院纪事》所收录的二十个有力的短篇故事中，他描绘了那些“苦难的同伴”——生活在社会边缘的人们。他将自己对同伴的深切同情与超然、犀利的观察结合在了一起。 通过他那令人难忘的描述，我们认识了丹尼尔——他因普罗米修斯的指示而连续三天一根接一根地抽烟；“希腊版加里·...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38994734/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38938842.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">19. 姆嬷祝你一切好</div>
+    <div class="author">✍ 陈耳東</div>
+    <div class="meta">🏠 北京联合出版公司<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 9.1</span><span style="color:#9b8c7a;font-size:10px"> ((70人))</span></div>
+    <div class='desc'>🌊 “感触是极小的骨灰……燎燎原野把地底的东西都烧出来，她的孙女，正在养育她。” 📖 编辑推荐 ◎倘若有一天祖母变小了，我们如何重养她一遍。 ◎香港新生代作者陈耳東首部长篇小说，献给姆嬷（祖母），祝所有的姆嬷一切好。 ◎南国的女子形形色色地从树屋中走出，寓言夹杂的一部悲情喜剧。 三代女性里中间的一代永久地缺席了，最上面的一代变成小孩，最下面的一代成为了唯一的大人。 于是平淡有趣的日常中常有涩味萦绕。 “感触是极小的骨灰。”真去烧纸钱时，“风好静，香像只小瓢虫那样颤。”如果在梦中短暂地会了面，也不必痛哭流涕，一起约去街边理发店做个“芭芘烫”，醒来后静静吃一碗鲜肉云吞，默念一句：“妈妈。我是立彩。” 这就是贯穿全书的况味了。 ◎文字精炼密实，似有粼光，俗世俗人，但光华流漾。 “她比同岁的时候还要年轻，她的牙不拥挤，那时候家里很多人，正门口做事站不下她，她...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38938842/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38560468.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">20. 不适之地</div>
+    <div class="author">✍ [美] 裘帕·拉希莉</div>
+    <div class="meta">🏠 浙江文艺出版社<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 8.8</span><span style="color:#9b8c7a;font-size:10px"> ((12人))</span></div>
+    <div class='desc'>内容简介】 他终于到了那种岁数，女儿不再是他的责任，另一个家中的混乱、争吵和索求已与他无关； 普叔叔是妈妈生命中完全意想不到的喜悦，妈妈胡乱积累着虚妄的希望，以度过他离开后的死寂； 卡西克闯入海玛的童年、家庭和将至的婚姻，爱意稍稍越界，又体面地全身而退。 加尔各答、布鲁克林、西雅图、罗马—— 我们飘游四处，却始终走在彼此生活的边缘，小心翼翼。 最终，我将重回我的生活，那种我放弃了你而选择的生活。 生长，绽放，萎落…… ————————</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38560468/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38612553.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">21. 布鲁塞尔一家人</div>
+    <div class="author">✍ [比利时]香特尔·阿克曼</div>
+    <div class="meta">🏠 四川文艺出版社<span class="sep"> · </span>📅 2026-12 <span class="rating">★ 9.2</span><span style="color:#9b8c7a;font-size:10px"> ((33人))</span></div>
+    <div class='desc'>「我们互道再见，我说，拥抱你们，紧紧地拥抱你们。他们说，我们很快会再打电话来的。回见了。」 这是独居在布鲁塞尔的一位退休太太的人生故事：关于她的丈夫、大女儿、小女儿，她年轻时的婚礼，她丈夫的父亲，她自己的妹妹和母亲……而联系起这一切的是她对这些人的爱。1998年，香特尔·阿克曼在巴黎和布鲁塞尔将这本书的内容作为独白剧表演。 “她的言语是破碎的，因为她真正想说的东西从未被表达出来。于是由我替她说出来。母亲反复说，她是在战后出生的，因此她和我是‘一起’出生的。她历史中的那个空洞同样也属于我，而我试图通过我的创作去填补它。”——香特尔·阿克曼（摘自《世界报》） ◇ ◆ ◇ ◆ ◇ ◆ ◇ 🫧 《我妈笑了》感动前作：杨采钰、李庚希、庄达菲、苏诗丁、田原、裙裙都推荐过的《我妈笑了》的前作《布鲁塞尔一家人》来啦。 🫧 写一本小说，替我走进妈妈的生活：妈妈眼中不重...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38612553/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37818807.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">22. if的悲剧</div>
+    <div class="author">✍ [日] 浦贺和宏</div>
+    <div class="meta">🏠 江苏凤凰文艺出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>如果没有犯下那场杀人案……令人震惊的平行世界悬疑小说！ 妹妹彩在婚礼前夕坠楼身亡。警方判断是自杀，小说家加纳却认定：罪魁祸首一定是彩的未婚夫奥津。 于是，他策划了一场近乎完美的复仇。 网走杀人，夕张弃尸。 一具被运送数百千米的尸体，一场精心制造的不在场证明。 加纳觉得，他已经把所有细节都算到了。 但他没有算到，回程路上发生的这场交通事故—— 从这里，故事开始出现两种不同的走向： if A 犯罪后杀死目击者。 if B 犯罪后没有杀死目击者。 ……加纳的命运会走向何方？ 当两个平行世界最终交汇，令人惊愕的真相才刚刚浮出水面。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37818807/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39061988.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">23. 离家</div>
+    <div class="author">✍ 司屠</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>《离家》是司屠的一部游荡体长篇小说。以第一人称“我”的游荡、观察和念头为线索，串联起一位写作者离开婚姻、单位、县城之后的“无家”状态。叙述者寄居南京顶楼出租屋，窗外是紫金山（ZJ）。他观察紫霞湖边轮滑的老人欧阳及其“66”团体，被那一抹红巾、群体归属和运动中的自由吸引。他面对ZJ，把它想象成外星飞船、朋友和一种寄托，后来又在孤独中将它看作坟墓。随后他回到县城，探望前妻和女儿，和她们一起去电影院看了科幻片，游荡于公园、商场和旧街之间，遭遇“从前的自己”，回忆母亲当年从山村逃离的经历。最后他赴上海与前女友告别，回忆云南分手之旅、废弃村庄的篝火，以及青年时代与最高、吕德生等人的“英雄梦想”，最终回到南京，等待新生活的到来。 小说不靠强情节推进，而以极慢的步行、观察、回忆和走神展开，在轮滑、地铁、公园、旅馆、商场、窗口等最平常的日常中，透过当代生活的种种形式...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39061988/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38521453.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">24. 清史</div>
+    <div class="author">✍ 阎崇年</div>
+    <div class="meta">🏠 生活·读书·新知三联书店<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 128.00元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>我国自一九四九年以来，出版了多部清史著作，或体量过于庞大，或文字甚为简略，或著于多人之手，或出于仓促之作，读者缺少一部个人撰写、贯穿全清一代、兼具学术性与可读性、字数适当的《清史》。阎崇年先生撰著《清史》的起意是在二○○四年，中经二十年的思考与准备，著者在《阎崇年文集》（二十六卷）出版后，才动笔始撰《清史》。阎先生以九旬高龄，夜以继日，寒暑无间，历时三载，完成书稿，交由我店出版。 本书是阎崇年先生从事清史研究六十多年，融合文献积累、档案索求、实地踏查、考辨思悟于一体，而结出的一枚文化与学术之成果。全书四十二万余字，分作绪论、前奏、兴起、盛大、衰落、覆亡和跋语七章。既肯定历史的经验、借鉴历史的教训，又钩沉史实真相、阐发史学义理。 本书不仅酌取传统史书体例之优长，而且跳出传统叙事窠臼，以二百九十六年后金—清朝历史为叙事主线，创以“融合体”——融纪事、纪传...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38521453/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37308184.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">25. 楚弓计划</div>
+    <div class="author">✍ 马伯庸</div>
+    <div class="meta">🏠 上海文艺出版社<span class="sep"> · </span>📅 2026-12</div>
+    <div class='desc'>1941年底，太平洋战争爆发，上海孤岛不复存在。日本的&quot;古籍猎人&quot;马场琢磨来到上海，试图掠夺著名藏书楼三省楼的珍贵古籍。收藏家顾道周毅然自焚殉书，俱化飞灰。但随后马场琢磨调查发现，在顾道周自焚前夜，有六人携带六个书箱离开三省楼，其中一箱里藏着三省楼至宝——宋版书《相台岳氏五经》。马场琢磨胁迫顾道周的儿子顾正镌一起，在上海搜寻这六个书箱。顾正镌本是纨绔，与父亲断绝关系，为马场效力只为还赌债。他在跟随马场调查过程中，发现这一切都是来自西谛先生（郑振铎）策划的计划，名曰&quot;楚弓&quot;，为的是转移沪上藏书，避免被日本人文化掠夺。他看到一位位仁人志士为保护中华文脉前赴后继，思想渐被触动。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37308184/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37348589.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">26. 神之山岭</div>
+    <div class="author">✍ [日] 梦枕貘 著 / [日] 谷口治郎 绘</div>
+    <div class="meta">🏠 湖南美术出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 270.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>奇幻大师梦枕貘☓漫画巨匠谷口治郎梦幻联动 打造登山漫画的压卷之作 一场关于珠峰首登谜局的追逐 描绘登山者复杂而永恒的生命诗篇与精神图景 具象天才的执念、伦理的绝境、宿敌的相惜、凡人的登顶 附赠复刻签名原画色纸与登山纪念卡 让登顶的荣光在指尖真实触达 献给纯粹理想主义者的反英雄史诗 掌中的微缩山岳，可翻阅的攀登远征 🖊编辑推荐 ◎地位——登山漫画的标杆，大师梦幻联动之作，依托真实的攀登经历，反复打磨，收获从专业奖项到读者口碑的广泛肯定。 本作由日本奇幻文学巨擘梦枕貘与漫画巨匠谷口治郎联袂打造。梦枕貘以家喻户晓的《阴阳师》系列开创了日式怪谈与风雅美学的新境界，而谷口治郎创作的《孤独的美食家》《散步去》等作品则展现了其洞察人性、刻画日常诗意的非凡功力。当《阴阳师》的瑰丽想象与《孤独的美食家》的治愈纪实相遇，交会于喜马拉雅的凛冽与壮美，便诞生了这部不朽的登山...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37348589/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39001961.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">27. 显戮与隐诛：汉代死刑制度研究</div>
+    <div class="author">✍ 宋杰</div>
+    <div class="meta">🏠 北京科学技术出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 108.00<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>著名秦汉史学者宋杰经典之作 显戮慑众，隐诛藏权 你即将面对的，不只枭首与腰斩，更有缢颈与鸩酒 以《史记》《汉书》为经，以简牍为纬 独创显戮、隐诛二元体系，重构汉代死刑制度 -------------------------------------- 刘长绝食、荀彧忧死，背后有何隐情？ ——深挖各类权谋暗流，解析史书春秋笔法 尚书郎张俊行将就戮，却又如何被“刀下留人”？ ——完整还原死囚监禁、押解、数罪、行刑全流程 马谡失街亭，犯了哪些必死之罪？ ——多重史料互证，探究周秦汉魏军法 汉代频繁大赦，标榜仁政教化，但死刑罪名多达上千条？ ——透过刑制变迁，揭示汉代“外儒内法”的治国内核 -------------------------------------- • 汉代专门史深耕之作，司法细分领域的重大突破 • 正史+简牍+画像砖，综合各类史料，考据扎实...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39001961/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39007381.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">28. “新闻互竞”：明代时事的记录与传播</div>
+    <div class="author">✍ 胡丹</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 89<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>土木堡之变、万历三大征、明清易代等明代重大时事，时人如何讲述、围观与传播？本书系统呈现明代时事传播的网络与制度，展现了充满“新闻互竞”活力的明代社会。 1.胡丹教授最新力作，一部研究明代时事传播的网络与制度的史学专著，辨析时事书与杂史、野史、当代史的关系，展现了充满“新闻互竞”活力的明代社会。中国社会科学院万明研究员作序，方志远、彭勇、张帆郑重推荐。 2.从多媒介的角度切入，生动再现了明代社会丰富多元的媒体生态。本书不仅有官方邸报，更有私人笔记、揭帖传单、戏曲小说、诗歌等，勾勒出一个信息流动活跃、新闻竞相传播的明代社会图景。如对明朝廷发布信息的传播路径做了系统的刻画；对袁承焕、毛文龙二人功与罪截然不同的“新闻”竞逐现象做了严谨而生动的辨析；等等。 3.鲜活、丰富的历史案例，充满细节性与故事性。土木堡之变怎么记录？夺门之变谁带节奏？崇祯君臣与吴三桂有哪...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39007381/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38613474.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">29. 机械工人与卢德分子</div>
+    <div class="author">✍ [澳]贾森·萨多夫斯基</div>
+    <div class="meta">🏠 中国人民大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 69.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>本书揭开了技术与资本主义这两大体系协同运作的神秘面纱，并为我们提供了切实可行的工具，以逐步瓦解这两大体系，从而一点一滴地构建起更美好的世界。 我们的社会始终被要求服务于技术与资本主义这两大体系的需求，而这两者并非独立于人类而存在，却都被置于凌驾于我们之上的地位。本书提供了剖析这两大体系所需的关键工具——它们如何运作、为谁服务，以及在我们生活中发挥了何种作用。 本书每一章都剖析了技术资本主义的关键特征，对创新、劳动、数据和风险等主题进行了犀利、综合且权威的分析。作者指出，仅仅了解资本主义的机制如何构建及其各部分如何运作是远远不够的，我们还必须知道这些机器为谁服务，以及何时应当将它们拆解，以重新构建新的用途，或彻底摧毁它们。本书为做出这些关键决策提供了所需的方向指引。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38613474/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39032632.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">30. 我是肖大妹：一个普通农妇的人生画传</div>
+    <div class="author">✍ 肖大妹</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 88.00元<span class="sep"> · </span>📖 精装 <span class="rating">★ 8.7</span><span style="color:#9b8c7a;font-size:10px"> (23人评价)</span></div>
+    <div class='desc'>65岁这年，一辈子种田磨豆腐的肖大妹开始拿起笔，写、画自己的一生。本书是她人生画传的第一卷，收录41篇回忆文章和100多幅画作，呈现从1955年到1988年，她从“出生”到“出嫁”的人生故事。 这是一部从土地里长出来的书。书里没有了不得的经历，只有一个出生于广西桂北的“大妹”，如何在贫穷、偏见和命运的夹缝里，“泥一脚水一脚”走到今天。过往如此艰辛，但肖大妹的叙述不渲染苦难，也不升华道理。只是一个活过、苦过、记性又特别好的人，把自己的生命历程实实在在地摆出来，真实、鲜活，甚至带着幽默。 她写自己早产落地，哭声是有气无力的“误了……误了……”，一误就误了一生。她画幼时因饥饿躺在木板上半死不活的自己，画自己守在妹妹下巴底下捡饭粒吃，画自己为了吃口肉，摸黑去寻抬丧的父亲寻到坟地里……她写求学时的艰辛，也画与同学合盖一床被子、同吃一份饭的友谊。她写青年时期的集...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39032632/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37275351.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">31. 晚学盲言（别册导读版）：全二册</div>
+    <div class="author">✍ 钱穆</div>
+    <div class="meta">🏠 云南人民出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 198.00<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>🖋️钱穆晚年集大成之作 🖋️90场中西对谈，浓缩钱穆对中国文化的信念 🖋️新增珍贵别册（珍贵影像+辞世绝笔+亲人追忆+学者导读） 🖋️赠“看理想”音频导读限时畅听+人生哲学金句书签（限理想国自营店） 这本书是钱穆先生晚学思想的集大成者。分三大部分：一为“宇宙天地自然之部”，二为“ 政治社会人文之部”，三为“德性行为修养之部”。计九十个专题，虽篇各一意，却相贯相承，每篇均是两个命题的对举，如整体与部分、抽象与具体、常与变、道与器、权与能、礼与法、雅与俗等，或是对中国传统 文化核心要义的综括，或是对中西文化异同的归纳，均博而反约，致广大而尽精微，可谓是作者晚年对中西文化异同的一次总结性综论。 📖 ★眼盲心明的老人钱穆，用六年口述，在夫人钱胡美琦的参与下，把其一生对中国文化的信念浓缩成九十场中西对谈，聚焦于“天人合一”与“中西文化比较”，堪称二十世纪八十年...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37275351/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38925913.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">32. 从罗马到拜占庭：裂变与新生</div>
+    <div class="author">✍ [英] 保罗·斯蒂芬森</div>
+    <div class="meta">🏠 九州出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 99.80元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>内容简介】 罗马帝国的衰亡是一个频繁引起讨论的话题，无数学者试图从政治、经济、宗教等角度探寻其原因，然而其中的决定性因素始终成谜。作为一名深耕古代晚期历史的学者，保罗·斯蒂芬森试图将目光投向传统文献和知名文物之外，从科学的角度解读古典时代的终结。事实上，罗马的衰亡不仅被书写在羊皮纸上，也被记录在自然环境中，污染、自然灾害、瘟疫、战争没有摧毁作为一个政治实体的帝国，却终结了由众多城市连缀而成的希腊罗马文明，最终促成了东罗马帝国向拜占庭帝国的转型。本书以城市的衰落为线索，将叙述和分析融为一体，从环境和物质角度全面地阐释了这一转型是如何发生的。 【媒体推荐】 古代晚期的东罗马帝国是如何演变为我们如今所说的拜占庭文明的？斯蒂芬森的《从罗马到拜占庭》以迄今为止最令人信服的方式，...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38925913/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38616060.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">33. 从农民到法国公民：法国农民的现代化（1870—1914）</div>
+    <div class="author">✍ [美]尤金·韦伯</div>
+    <div class="meta">🏠 北京大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 148.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>首版五十年，中文世界终于迎来了这部解释“民族如何被制造”的经典。 小中见大，用日常生活解释宏大历史。 笑中带泪，乡村现代化的阵痛与新生。 本书可谓经典中的经典。——明尼苏达大学历史系教授马克•贝勒梅尔（Marc Bellemare） 尤金·韦伯是世界上最伟大的历史学家之一，成就斐然。他关于法国农民的开创性著作，彻底改变了现代法国史的写作方式。 ——加州大学洛杉矶分校文理学院执行院长帕特里·奥布莱恩（Patricia O’Brien） 这是首部以全局视角通俗介绍法国农村现代化的著作，而尤金•韦伯似乎是那个唯一可以写出这样一本书的人。——英国历史学家托尼•朱特（Tony Judt） 本书是一部研究法国农村现代化和社会变迁的学术经典。作者借力各种官方档案和民族志材料，并特意挖掘从民谣、谚语到传说与图画等各种被人遗忘的历史资料，追溯了1870—1914年近五...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38616060/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38589755.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">34. 自由交流：布尔迪厄对话哈克</div>
+    <div class="author">✍ [法] 皮埃尔·布尔迪厄 / [美] 汉斯·哈克</div>
+    <div class="meta">🏠 南京大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 68.00元<span class="sep"> · </span>📖 平装 <span class="rating">★ 8.4</span><span style="color:#9b8c7a;font-size:10px"> (55人评价)</span></div>
+    
+    <div class="link-row"><a href="https://book.douban.com/subject/38589755/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38597178.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">35. 完美的碎片</div>
+    <div class="author">✍ [韩]金贤美</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 64.00<span class="sep"> · </span>📖 平装 <span class="rating">★ 8.6</span><span style="color:#9b8c7a;font-size:10px"> (81人评价)</span></div>
+    <div class='desc'>内容简介】 职场女性主义， 不只帮助我们看见劳动中的不平等， 更让身处不同境遇的女性，得以彼此辨认，相互支持。 在工位上，在会议室里，在离职谈话中， 它是工具，是资源，是我们互相接应的暗号。 搞事业必备的思想工具箱，韩女高呼：“请把它印到第600刷！” 首刷限定 “职场女子力” 2027年历海报 ———————————————————————————</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38597178/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38676716.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">36. 理解现代绘画</div>
+    <div class="author">✍ [英] 赫伯特·里德</div>
+    <div class="meta">🏠 上海人民出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 68.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>※“现代主义艺术背后的男人”赫伯特·里德代表作 跟随现代艺术的亲历者与推动者，重返现代绘画诞生的历史现场 赫伯特·里德不是站在现代艺术之外讲述现代艺术的人，而是曾经亲身参与、倡导并推动现代艺术发展的重要见证者。 早在现代主义绘画仍饱受争议时，赫伯特·里德便作为艺术评论家与教育家坚定地为现代艺术的先驱们发声。他将置身现场的观察与长期思考相结合，带我们理解那些今天被奉为经典的作品，如何在争议中开拓新的艺术天地。 ※梳理纷繁复杂的艺术流派，穿越形式的变化，揭示现代绘画的内在逻辑 从艺术观念到创作实践，理解现代艺术如何突破传统、走向革新 从塞尚出发，以历史发展脉络梳理现代绘画的演变，揭示各种流派如何相互交织与碰撞，让零散的名作和名字连接成一幅艺术地图，帮助读者理解现代艺术从何而来、为何发生。不止于介绍画家和作品，更关注艺术形式、审美观念与时代精神之间的关系。...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38676716/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39074773.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">37. 仪式与身份：教育科学的表演性转向</div>
+    <div class="author">✍ [德]克里斯托夫·武尔夫 等</div>
+    <div class="meta">🏠 湖南教育出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 69.00元<span class="sep"> · </span>📖 软精装</div>
+    <div class='desc'>早餐桌上的对话、教室门口的停顿、操场上的游戏、电视广告前的模仿…… 这些日常瞬间，正是仪式悄然运行的现场。 德国教育人类学家武尔夫团队历时12年，深入柏林一所小学，对300名来自20多个族裔的儿童进行田野追踪，提出了一个颠覆性的视角：仪式首先是一种表演。孩子的身份与群体边界，不是被教导出来的，而是在日常的身体展演与空间互动中“演”出来的。 本书打破传统的管教焦虑，将目光投向家庭餐桌的座位安排、教室过道的领地争夺、操场游戏的规则与排斥、媒体模仿的狂欢与解构。透过极具画面感的田野记录，带你看懂孩子如何通过一次次微小的动作重复，完成社会化的演练，建构隐秘的“我是谁”。 这既是一部教育人类学的典范之作，也是一把理解当代年轻人成长处境的钥匙。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39074773/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39011441.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">38. 自由放任的实验：英国小政府百年史</div>
+    <div class="author">✍ [美] W.沃克·汉隆</div>
+    <div class="meta">🏠 上海人民出版社<span class="sep"> · </span>📅 2026-12-31<span class="sep"> · </span>💰 平装</div>
+    <div class='desc'>19世纪，随着英国在欧洲经济和政治领域占据领先地位，英国决策者大胆尝试了小政府和有限政府的模式。然而，到第一次世界大战爆发时，这种自由放任的政府理念已被放弃，英国也开始迈向现代福利国家。本书讲述了英国自由放任实验的故事，探讨了其推行的原因、运作方式以及最终为何被更倾向于干预型政府的治理模式所取代。 W. 沃克·汉隆将现代经济理论的洞见与丰富的历史证据相结合，追溯了政府干预在广泛职能领域的缓慢扩张，以理解英国放弃自由放任的原因和过程。自由放任的失败并非如某些人所言，是因为英国领导人对小政府失去了信心，也并非是由于工人阶级政治力量的日益壮大。相反，英国放弃小政府的做法，是政策制定者们对工业革命释放的经济力量做出的务实且循序渐进的回应。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39011441/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39096401.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">39. 山川圣地：山水辑刊 第三辑</div>
+    <div class="author">✍ 渠敬东 孙向晨</div>
+    <div class="meta">🏠 生活.读书.新知三联书店<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 128.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>以山川为切入点，探寻中西文明里的宇宙想象 发掘山川作为“圣地”，贯通历史与当下的文化意涵 从西周至秦汉的山川祭祀，到希腊罗马的山海崇拜；从文人画对“湖光山色”的诗意描摹，到当代影像对山水精神的再呈现，“山川”作为一种现实存在和文化意象，深刻影响着人类社会的历史发展和当下经验。本书作为《山水》辑刊第三辑，致力于以专题形式从不同侧面把握山川作为“圣地”在中西历史文化中的意义与内涵。书中既有对燕山、“五岳”、黄河、西湖、富春江等具体山川的思想性阐释；有以山川为切入点，对经典文本中宇宙想象、历史观念的深入解读；也有从艺术创作和感官印象出发，对绘画与影像作品如何把握和还原“自然”经验的思考。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39096401/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/39008034.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">40. 碎片的剩余：与当代文学史有关</div>
+    <div class="author">✍ 洪子诚</div>
+    <div class="meta">🏠 北京大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 118.00元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>打破文学史胜利者叙事，一部带着青春记忆的自省之书 直面时代褶皱，重审一代“文学人”被简化的命运。 —————— 洪子诚的工作被年轻读者认为是在捡拾“当代文学的碎片”，本书围绕“碎片的剩余”这一核心，聚焦当代文学研究本身的历程与专题，打捞宏大叙事之下被简化、被忽略的人和文字。是面向文学爱好者，有关时代、记忆与文字温度的深度人文读物。 内容重返上世纪五六十年代复杂的文艺现场，梳理当代文学受苏联影响、逐步走出自身道路的曲折过程，记述柳青、赵树理、秦兆阳等写作者的理想与际遇，复盘1958年北大学生集体编史这一标志性事件，回望作者本人的北大青春，同时解读当时戏剧热潮背后的审美转向，探讨诗歌承载历史时诗意与史实的张力。 书中不只记述知名作家，更以大量篇幅致意那些潜心耕耘、却未获得足够认可的研究者与青年学人。收录的访谈，既有洪子诚的自述，也包含他人对他的访问，从中...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/39008034/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38423150.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">41. 意识结构研究：胡塞尔文集</div>
+    <div class="author">✍ [德]胡塞尔</div>
+    <div class="meta">🏠 商务印书馆<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 498.00元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>🌟文本说明🌟 本书是《胡塞尔全集》第43卷（Hua 43），德文有4卷，中文翻译出了前3卷，第4卷文本考证性附录没有翻译。 第一分卷：理智与对象（Verstand und Gegenstand） 第二分卷：感受与价值（Gefühl und Wert） 第三分卷：意志与行动（Wille und Handlung） 🌟编辑推荐🌟 从知性（理智）、情感到意志，胡塞尔深入意识活动的内在结构，揭示对象、价值与行动如何在意识中获得意义。现象学不仅是认识论，更是一条通向主体性、价值世界与实践生活的思想道路。 胡塞尔现象学研究的重要文献。集中呈现胡塞尔对意识结构的系统探索，展现现象学从认识论向价值理论与实践哲学拓展的思想历程。 深入意识的三大基本领域。从知性意识中的对象认识与判断，到情感意识中的价值显现，再到意志意识中的决断与行动，系统揭示意识活动的内在关联。 理解...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38423150/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38407133.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">42. 后人类女性主义</div>
+    <div class="author">✍ [意]罗西·布拉伊多蒂</div>
+    <div class="meta">🏠 上海社会科学院出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 72.00元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>在父权思想与白人至上主义论调的背景下，新一代女性主义活动家仍在接续抗争：我们正身处一个女性主义思潮涌动的时代。这些女性主义运动及其他社会运动，与当代后人类生存境况之间存在怎样的关联？ 作者探讨了后人类转向对女性主义理论与实践产生的多重影响，将后人类转向界定为后人类主义与后人类中心主义两股思潮的交汇，剖析了二者错综复杂的关联。主流研究长期忽视女性主义理论，但事实上，女性主义正是催生后人类转向的思想之一。 本书是对当下社会现实兼具分析性与创造性的回应，亦是一份行动宣言。女性主义在直面日益加剧的性别歧视、种族主义、生态毁灭等不公现实时，既受制于重重桎梏，也拥有可观的变革潜能。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38407133/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38990644.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">43. 红唇黑齿：纵观槟榔文化史</div>
+    <div class="author">✍ 林富士</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 78<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>一部槟榔小历史。是灵药、珍品、定情信物，还是不文明之物和致癌物？从物质文化史、医疗社会史角度，拆解槟榔的文化内涵与形象变迁。 1.一部槟榔小历史，书写自然物与人类文化的复杂互动。从东汉末期槟榔作为药品传入中国，到六朝时期成为皇家赏赐、祭祀、宴客物品，再到隋唐五代时期成为南方人日常零食的演变历程……本书探究了槟榔的起源地与其在中国的传播路径，展现了大历史中物质与社会文化的互动关系。 2.拆解槟榔的多重形象及其背后的文化变迁。槟榔扮演过许多角色：贵族身份象征、防瘴灵药、待客珍品、定情信物、礼佛贡品、日常零食、不文明之物、致癌物……作者将槟榔置于物质文化史、医疗社会史与跨文化交流史的大背景下，从多元角度，细细拆解槟榔在人类社会承载的文化内涵及其形象变迁。 3.通过槟榔，看见传统与现代的矛盾。从驱虫辟瘴的灵药，到一类致癌物，作者结合当代生活经验，发现传统风俗...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38990644/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38935543.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">44. 走过黎明：波罗的海家族的战争、流亡与20世纪记忆</div>
+    <div class="author">✍ [加] 莫德里斯·埃克斯坦斯</div>
+    <div class="meta">🏠 上海译文出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 72.00 元<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>★ 在帝国更迭、战争与边界变动之间，重新理解20世纪欧洲的创伤与记忆。 ★ 1943年出生，一年后成为难民。一个波罗的海家族的流亡史，也是一部20世纪欧洲的命运史。 ★ 从家族记忆到历史档案，一位历史学家追寻故乡与家族的百年往事。 1. 一个历史学家的真实家族故事，真实、曲折、具有命运感。作者1943年出生于拉脱维亚，一年后成为难民。家人辗转德国难民营、最终远渡加拿大，留在故乡的亲人则经历完全不同的人生轨迹。真实的家庭命运天然具有很强的阅读吸引力。 2. 用一个普通家庭的命运，看懂复杂的20世纪欧洲。作者以自己的家族为起点，将拉脱维亚、德国、难民营、加拿大等不同地点串联起来，让读者跟随一个家庭的迁徙，逐渐看到战争、边界变化、政权更迭、难民潮和战后欧洲重建。读者既能获得家族史的故事性，又能获得一部欧洲史的纵深。 3. “历史学家寻找自己的过去”，兼具回...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38935543/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37234807.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">45. 晋经学史</div>
+    <div class="author">✍ 程元敏</div>
+    <div class="meta">🏠 广西师范大学出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 158<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>一部以两晋经学为断代切口、贯通中国经学史的通史研究典范之作，考镜学术源流、辨明南北学风与儒佛道交融，深刻揭示一代经学与时代的互动关系。 1.这是一部经学通史的断代研究典范之作。作为中国学术骨干的中国经学，起自周代，迄今已2600多年，但是目前国内所见经学研究诸书多为历代经学史专书纂辑成编，碎义难免，因此该书作者决定以断代研究的方式，从中国经学的起源、传承、发展等方面对中国经学进行全面、系统的探索和研究，从而完成中国经学史的通史研究。“通史”的研究理路，决定了本书的体例统一性和编纂规范的一惯性；一人之力虽然单薄，但是避免了众家汇编各行其是的驳杂，能够一以贯之地体现作者的经学研究主张。 2.本书从钩稽两晋经学史料入手 ,考镜学术渊流，试图揭示两晋经学自身的发展概貌、学术渊源、学风特点及其成因 ,昭示一代学术与时代的关系。后世传习的《十三经注疏》中，《周易...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37234807/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38597208.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">46. 罗马治世：一个古典超级大国的战争与和平</div>
+    <div class="author">✍ [英] 汤姆·霍兰</div>
+    <div class="meta">🏠 中信出版社<span class="sep"> · </span>📅 2026-12-20<span class="sep"> · </span>💰 88.00元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>●《卢比孔河》作者汤姆·霍兰罗马帝国系列新作 ●从尼禄之死到哈德良时代，纵览帝国鼎盛的70年 ●打破 “罗马和平” 的浪漫滤镜，揭开和平背后的战争与与奴役 公元68年6月9日，罗马暴君尼禄在众叛亲离中自杀身亡。一时间，群雄并起。短短一年时间里，三位皇帝先后登基，又先后被杀。帝国陷入内战，奥古斯都开创的和平局面被打破。幸亏来自弗拉维家族的韦斯巴芗及时稳住了局面。之后的几十年，也就是弗拉维王朝和著名的五贤帝时代，是罗马帝国的黄金时代。那么，这个黄金时代到底是怎样一番景象？ 这个时代出了几位治理有效的明君。韦斯巴芗结束了“四帝之年”，使和平重新降临罗马；提图斯施行仁政，妥善处理了维苏威火山爆发后的赈灾工作；涅尔瓦放宽了图密善时期的高压政策，保证了权力和平过渡；图拉真治理行省公正宽和，被尊奉为“至善皇帝”；哈德良巡游整个帝国，巩固了帝国边防。这一时期，帝国统...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38597208/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38635013.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">47. Audible Socialism：Radio and the Technopolitics of Listening in China, 1940–1976</div>
+    <div class="author">✍ Yu Wang</div>
+    <div class="meta">🏠 Cornell University Press<span class="sep"> · </span>📅 2026-12-15<span class="sep"> · </span>💰 Paperback</div>
+    <div class='desc'>Deeply researched and informative, Audible Socialism offers a new framework for understanding how modern states instrumentalize and rule through the human senses.</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38635013/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/38535083.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">48. 论自然魔法</div>
+    <div class="author">✍ [意]乔尔达诺·布鲁诺</div>
+    <div class="meta">🏠 上海三联书店<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 39.00元<span class="sep"> · </span>📖 精装</div>
+    <div class='desc'>本书是16世纪意大利著名思想家布鲁诺关于自然魔法的哲学著作，此译本据拉丁文译出。布鲁诺认为自然界隐藏着一种宇宙间普遍的力量，人类可以通过理性和感知去理解并利用这种力量。他将魔法从迷信中区分出来，赋予其哲学和科学的色彩。本书展现了文艺复兴时期的一种独特世界观：自然并不是一 堆彼此孤立、等待人类支配的物体，而是一个充满生命、内在关联和潜在力量的整体。文艺复兴思想家试图在精神与自然之间建立联系，为现代科学与哲学的诞生提供了深厚的思想土壤。 编辑推荐： ◆西方早期现代哲学原典，研究文艺复兴思想的重要资料 本书展现了现代科学诞生之前，自然哲学与神秘主义相互交织的思想图景，以及一种尚未完成现代学科分化的知识形态。我们得以从中窥见当时的重要思想家试图理解和把握自然的多种思维方式。 ◆重新认识布鲁诺，他并非只是一位“为科学献身的殉道者” 布鲁诺常被塑造为一位反抗宗教...</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/38535083/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+<div class="book-card">
+  <div class="cover-wrap"><img src="covers/2026-12-26/37835737.jpg" alt="封面" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=&quot;no-cover&quot;>封面加载失败</div>')"></div>
+  <div class="info">
+    <div class="title">49. 被噤声的音乐：肖斯塔科维奇和他的十五首弦乐四重奏</div>
+    <div class="author">✍ [美] 温迪·莱塞</div>
+    <div class="meta">🏠 江苏人民出版社<span class="sep"> · </span>📅 2026-12<span class="sep"> · </span>💰 88<span class="sep"> · </span>📖 平装</div>
+    <div class='desc'>肖斯塔科维奇的一生，是一部与苏联历史共振的音乐史诗。他以交响曲和歌剧成名，但真正留住他自己声音的，是十五首弦乐四重奏。他把对至亲与挚友的追念、无法公开的悲怆，以及对生命与死亡的反复追问，一一写进四个声部的对话。本书以这十五首作品为线索，把音乐分析与生命叙事交织起来。作者采访了作曲家的家人、指挥家桑德林，以及贝多芬、鲍罗丁、埃默森、菲茨威廉等四重奏团的演奏家，在作品与人生之间往返，带我们倾听作曲家“内心沉闷的欢呼”与“无法公开的悲怆”。全书六章以音乐体裁命名——挽歌、小夜曲、间奏曲、夜曲、葬礼进行曲、尾声，书末附推荐录音作品。</div>
+    <div class="link-row"><a href="https://book.douban.com/subject/37835737/" target="_blank" rel="noopener">🔗 豆瓣详情 →</a></div>
+  </div>
+  
+</div>
+</div>
+<div class="divider"></div>
+<div class="section">
+  <div class="section-head">
+    <h3>🌟 当日推荐</h3>
+    <span class="count">5 本精选</span>
+  </div>
+
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">1. 单向街</div>
+    <div class="rec-tag">偏好推荐</div>
+  </div>
+  <div class="rec-author">✍ 瓦尔特·本雅明</div>
+  <div class="rec-meta">📅 2019-01 · 🏠 上海文艺出版社</div>
+  <div class='rec-desc'>碎片化的城市笔记和格言警句，记录作者在柏林和巴黎的观察与思考。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>在一条单行道上，你只能不断向前，不能回头。本雅明的碎片化文字是二十世纪现代性体验的最精准记录——每一段都像一个小窗口，让你从中看到整个时代的幽灵。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E5%8D%95%E5%90%91%E8%A1%97%20%E7%93%A6%E5%B0%94%E7%89%B9%C2%B7%E6%9C%AC%E9%9B%85%E6%98%8E" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-095">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">2. 神曲</div>
+    <div class="rec-tag">偏好推荐</div>
+  </div>
+  <div class="rec-author">✍ 但丁</div>
+  <div class="rec-meta">📅 2003-01 · 🏠 人民文学出版社</div>
+  <div class='rec-desc'>中世纪意大利诗人但丁以诗歌形式描绘地狱、炼狱和天堂之旅。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>人类有史以来最雄心勃勃的写作计划之一——把整个宇宙塞进一首诗里。但丁的地狱比任何恐怖小说都更生动：那些罪人的惩罚，折射的正是人性最深的欲望与恐惧。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E7%A5%9E%E6%9B%B2%20%E4%BD%86%E4%B8%81" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-105">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">3. 全球通史</div>
+    <div class="rec-tag">随机发现</div>
+  </div>
+  <div class="rec-author">✍ L.S.斯塔夫里阿诺斯</div>
+  <div class="rec-meta">📅 2012-01 · 🏠 北京大学出版社</div>
+  <div class='rec-desc'>以全球视角而非欧洲中心主义讲述从史前到21世纪的人类历史。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>真正的&quot;世界&quot;史——不是欧洲的历史加上其他地区的边注，而是平等看待各大文明的兴衰。读完你会对&quot;历史进步&quot;的概念有全新的怀疑：进步，对谁来说是进步？</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E5%85%A8%E7%90%83%E9%80%9A%E5%8F%B2%20L.S.%E6%96%AF%E5%A1%94%E5%A4%AB%E9%87%8C%E9%98%BF%E8%AF%BA%E6%96%AF" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-085">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">4. 金阁寺</div>
+    <div class="rec-tag">随机发现</div>
+  </div>
+  <div class="rec-author">✍ 三岛由纪夫</div>
+  <div class="rec-meta">📅 2015-04 · 🏠 上海译文出版社</div>
+  <div class='rec-desc'>患口吃的年轻僧侣对金阁寺美丽的痴迷与仇恨，最终付之一炬。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>三岛由纪夫对&quot;美&quot;最极端的哲学探索。美到极致是否必然导向毁灭？如果你曾经为某种极致之美感到不安，这本书会给你一个黑暗而深刻的答案。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E9%87%91%E9%98%81%E5%AF%BA%20%E4%B8%89%E5%B2%9B%E7%94%B1%E7%BA%AA%E5%A4%AB" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-063">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+<div class="rec-card">
+  <div class="rec-header">
+    <div class="rec-title">5. 奥斯卡与露辛达</div>
+    <div class="rec-tag">随机发现</div>
+  </div>
+  <div class="rec-author">✍ 彼得·凯里</div>
+  <div class="rec-meta">📅 2015-05 · 🏠 人民文学出版社</div>
+  <div class='rec-desc'>19世纪一位英国传教士和一位澳大利亚女继承人之间不可思议的赌注与爱情。</div>
+  <div class="rec-reason"><span class="label">💡 推荐理由</span>布克奖最奇异的获奖小说之一。把一座玻璃教堂运过澳大利亚丛林——这个荒诞的赌注背后是两个孤独的灵魂的相互守望。人类的痴迷有时候就是这样既疯狂又美丽。</div>
+  <a class="detail-link" href="https://search.douban.com/book/subject_search?search_text=%E5%A5%A5%E6%96%AF%E5%8D%A1%E4%B8%8E%E9%9C%B2%E8%BE%9B%E8%BE%BE%20%E5%BD%BC%E5%BE%97%C2%B7%E5%87%AF%E9%87%8C" target="_blank" rel="noopener">📖 书籍详情</a>
+  <button class="heart-btn" data-id="pool-058">
+    <span class="heart">♡</span> 感兴趣
+  </button>
+</div>
+</div>
+
+<div class="footer">
+  <p>本报告由每日人文社科新书采集器自动生成</p>
+  <p>数据来源：豆瓣网 · 文学、历史、哲学、社科、文化、艺术、传记</p>
+  <p style="margin-top:4px;color:#bbb">📱 公网版：<a href="https://joeyzhengchen.github.io/booklist/" style="color:var(--accent2)">joeyzhengchen.github.io/booklist</a></p>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll('.heart-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.classList.toggle('liked');
+    const heart = this.querySelector('.heart');
+    if (this.classList.contains('liked')) {
+      heart.textContent = '♥';
+      this.style.borderColor = '#d44';
+      this.style.color = '#d44';
+      this.style.background = '#fef5f5';
+    } else {
+      heart.textContent = '♡';
+      this.style.borderColor = '#e0d0d0';
+      this.style.color = '#999';
+      this.style.background = '#fff';
+    }
+  });
+});
+</script>
+</body>
+</html>
